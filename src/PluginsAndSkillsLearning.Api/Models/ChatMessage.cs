@@ -1,4 +1,4 @@
-namespace ClaudeLearningProject.Api.Models;
+namespace PluginsAndSkillsLearning.Api.Models;
 
 public class ChatMessage
 {

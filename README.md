@@ -14,9 +14,9 @@ This is a monorepo containing:
 ### Project Structure
 
 ```
-ClaudeLearningProject/
+PluginsAndSkillsLearning/
 ├── src/
-│   ├── ClaudeLearningProject.Api/  # C# Backend API
+│   ├── PluginsAndSkillsLearning.Api/  # C# Backend API
 │   │   ├── Models/                 # Data models
 │   │   ├── Services/               # Business logic
 │   │   └── Program.cs              # API endpoints
@@ -27,7 +27,7 @@ ClaudeLearningProject/
 │       │   └── types/              # TypeScript types
 │       └── public/                 # Static assets
 ├── .vscode/                        # VS Code configuration
-└── ClaudeLearningProject.sln       # Solution file
+└── PluginsAndSkillsLearning.sln       # Solution file
 ```
 
 ## Getting Started
@@ -56,7 +56,7 @@ ClaudeLearningProject/
    **Option B: Using terminal**
    ```bash
    # Terminal 1 - Backend
-   dotnet run --project src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj --urls http://localhost:5000
+   dotnet run --project src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj --urls http://localhost:5000
 
    # Terminal 2 - Frontend
    cd src/frontend
@@ -74,13 +74,13 @@ ClaudeLearningProject/
 
 ```bash
 # Build the API
-dotnet build src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj
+dotnet build src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj
 
 # Run the API
-dotnet run --project src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj --urls http://localhost:5000
+dotnet run --project src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj --urls http://localhost:5000
 
 # Watch mode (hot reload)
-dotnet watch --project src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj --urls http://localhost:5000
+dotnet watch --project src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj --urls http://localhost:5000
 ```
 
 ### Frontend Commands

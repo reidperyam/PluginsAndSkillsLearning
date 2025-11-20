@@ -1,5 +1,5 @@
-using ClaudeLearningProject.Api.Models;
-using ClaudeLearningProject.Api.Services;
+using PluginsAndSkillsLearning.Api.Models;
+using PluginsAndSkillsLearning.Api.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 

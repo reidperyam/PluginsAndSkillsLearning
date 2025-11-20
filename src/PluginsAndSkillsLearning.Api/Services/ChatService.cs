@@ -1,7 +1,7 @@
 using System.Collections.Concurrent;
-using ClaudeLearningProject.Api.Models;
+using PluginsAndSkillsLearning.Api.Models;
 
-namespace ClaudeLearningProject.Api.Services;
+namespace PluginsAndSkillsLearning.Api.Services;
 
 public class ChatService
 {

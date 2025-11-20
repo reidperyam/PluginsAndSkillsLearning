@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Claude Learning Project is a Progressive Web App (PWA) chat application with a monorepo structure:
+Plugins and Skills Learning is a Progressive Web App (PWA) chat application with a monorepo structure:
 
 - **Backend**: ASP.NET Core 8.0 Minimal APIs (C#)
 - **Frontend**: React 18 + TypeScript + Vite
@@ -37,13 +37,13 @@ Claude Learning Project is a Progressive Web App (PWA) chat application with a m
 
 ```bash
 # Build the API
-dotnet build src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj
+dotnet build src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj
 
 # Run the API (on port 5000)
-dotnet run --project src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj --urls http://localhost:5000
+dotnet run --project src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj --urls http://localhost:5000
 
 # Watch mode (hot reload)
-dotnet watch --project src/ClaudeLearningProject.Api/ClaudeLearningProject.Api.csproj --urls http://localhost:5000
+dotnet watch --project src/PluginsAndSkillsLearning.Api/PluginsAndSkillsLearning.Api.csproj --urls http://localhost:5000
 ```
 
 ### Frontend
@@ -118,9 +118,9 @@ All endpoints are prefixed with `/api`:
 
 ### When Adding Backend Features
 
-1. **Models**: Add to `src/ClaudeLearningProject.Api/Models/` (use records for DTOs)
-2. **Services**: Add to `src/ClaudeLearningProject.Api/Services/` (register as Singleton/Scoped in Program.cs)
-3. **Endpoints**: Add to `src/ClaudeLearningProject.Api/Program.cs` using Minimal API syntax:
+1. **Models**: Add to `src/PluginsAndSkillsLearning.Api/Models/` (use records for DTOs)
+2. **Services**: Add to `src/PluginsAndSkillsLearning.Api/Services/` (register as Singleton/Scoped in Program.cs)
+3. **Endpoints**: Add to `src/PluginsAndSkillsLearning.Api/Program.cs` using Minimal API syntax:
    ```csharp
    app.MapGet("/api/endpoint", (Dependencies deps) => { })
        .WithName("EndpointName")

@@ -6,9 +6,9 @@
             "type": "coreclr",
             "request": "launch",
             "preLaunchTask": "build-api",
-            "program": "${workspaceFolder}/src/ClaudeLearningProject.Api/bin/Debug/net8.0/ClaudeLearningProject.Api.dll",
+            "program": "${workspaceFolder}/src/PluginsAndSkillsLearning.Api/bin/Debug/net8.0/PluginsAndSkillsLearning.Api.dll",
             "args": [],
-            "cwd": "${workspaceFolder}/src/ClaudeLearningProject.Api",
+            "cwd": "${workspaceFolder}/src/PluginsAndSkillsLearning.Api",
             "stopAtEntry": false,
             "env": {
                 "ASPNETCORE_ENVIRONMENT": "Development",
