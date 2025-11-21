@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "plugins": {
+    "orchestration@orchestration-marketplace": {
+      "version": "1.0.0",
+      "installedAt": "2025-11-21T06:31:16.902Z",
+      "lastUpdated": "2025-11-21T06:31:16.902Z",
+      "installPath": "C:\\Users\\thefa\\.claude\\plugins\\marketplaces\\orchestration-marketplace\\",
+      "gitCommitSha": "cf4235b1e73bed96b4195567c7c2cecf601a6fca",
+      "isLocal": true
+    }
+  }
+}

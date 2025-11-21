@@ -1,0 +1,404 @@
+---
+name: "SignalR Real-Time Migration"
+description: |
+  Comprehensive workflow for migrating from polling to SignalR WebSocket real-time updates
+  in an ASP.NET Core + React application. Features design-first approach with architecture
+  planning, backend and frontend implementation, type safety validation between C# and TypeScript,
+  automated quality gates (ESLint, TypeScript, build checks), integration testing, and complete
+  documentation with rollback procedures.
+
+  Includes three manual review checkpoints (@architecture-review, @backend-review, @frontend-review)
+  to ensure quality at each phase. Maintains backward compatibility by keeping REST endpoints
+  functional during and after migration.
+
+  Perfect for upgrading chat applications, dashboards, or any real-time data application from
+  polling to WebSocket-based communication. Eliminates polling delays and reduces network overhead.
+author: "orchestration"
+version: "1.0"
+tags: ["signalr", "websockets", "realtime", "aspnet-core", "react", "migration", "type-safety"]
+workflow: |
+  # ============================================================================
+  # SignalR Real-Time Migration Workflow
+  # ============================================================================
+  # Purpose: Replace polling with WebSocket-based real-time chat updates
+  # Pattern: Design-First → Backend → Frontend → Testing → Quality Gates
+  # Quality: Code review checkpoints, type safety validation, automated tests
+  # ============================================================================
+
+  # Phase 1: Architecture & Design
+  # ============================================================================
+
+  aspnet-core-expert:"Analyze current polling implementation:
+  1. Read C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api\Program.cs
+  2. Read C:\Code\PluginsAndSkillsLearning\src\frontend\src\components\ChatWindow.tsx
+  3. Identify all polling-related code (useEffect intervals, fetchApi calls)
+  4. Document current message flow architecture
+
+  Output:
+  - Current architecture diagram (ASCII art)
+  - List of all files that need modification
+  - Polling code locations (file:line)":current_architecture ->
+
+  aspnet-core-expert:"Design SignalR architecture:
+  1. Hub design: ChatHub with SendMessage, ReceiveMessage, UserConnected events
+  2. Backend changes needed:
+     - Add Microsoft.AspNetCore.SignalR NuGet package
+     - Create Hubs/ChatHub.cs with all methods
+     - Modify Program.cs to add SignalR services and map hub endpoint
+     - Update ChatService to broadcast via IHubContext
+  3. API contract specification:
+     - Hub methods (SendMessage, JoinChat, LeaveChat)
+     - Client methods (ReceiveMessage, UserJoined, UserLeft)
+     - Message payload types
+  4. Frontend changes needed:
+     - Add @microsoft/signalr npm package
+     - Create services/signalr.ts connection manager
+     - Remove polling logic from ChatWindow.tsx
+     - Add connection lifecycle management
+
+  Output:
+  - Complete architecture specification (markdown format)
+  - API contract (C# interfaces and TypeScript interfaces)
+  - Migration checklist with file-by-file changes
+  - Rollback plan if issues arise
+
+  Save as: C:\Code\PluginsAndSkillsLearning\docs\signalr-architecture.md":architecture_spec ->
+
+  # Architecture Review Checkpoint
+  @architecture-review:"Review the SignalR architecture design:
+  - Is the hub design following best practices?
+  - Are all edge cases covered (reconnection, disconnection)?
+  - Is the type contract between C# and TypeScript clear?
+  - Does it maintain backward compatibility during migration?
+
+  Approve or request changes.":architecture_approved ->
+
+  # Phase 2: Backend Implementation
+  # ============================================================================
+
+  csharp-expert:"Implement SignalR backend:
+  1. Add NuGet package:
+     cd C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api
+     dotnet add package Microsoft.AspNetCore.SignalR
+
+  2. Create C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api\Hubs\ChatHub.cs:
+     - Inherit from Hub
+     - Implement SendMessage(string username, string content)
+     - Implement JoinChat(string username)
+     - Implement LeaveChat(string username)
+     - Use ILogger for connection tracking
+
+  3. Create C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api\Models\SignalRMessage.cs:
+     - Match existing ChatMessage structure
+     - Add any SignalR-specific metadata
+
+  4. Update C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api\Services\ChatService.cs:
+     - Inject IHubContext<ChatHub>
+     - Add BroadcastMessage method
+     - Maintain existing AddMessage logic
+     - Call Clients.All.SendAsync on new messages
+
+  5. Update C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api\Program.cs:
+     - Add builder.Services.AddSignalR()
+     - Add app.MapHub<ChatHub>('/chatHub')
+     - Keep existing REST endpoints for backward compatibility
+     - Update CORS to allow SignalR connections
+
+  Follow these guidelines:
+  - Use nullable reference types
+  - Add XML documentation comments
+  - Use async/await properly
+  - Handle disconnections gracefully
+  - Log all hub activity
+
+  Output: List of all files created/modified with line counts":backend_implementation ->
+
+  # Type Safety Validation
+  code-quality-guardian:"Validate C# types for SignalR:
+  1. Read all C# model files (Models/*.cs)
+  2. Extract SignalR hub method signatures
+  3. Generate TypeScript interface specification
+  4. Verify nullable types are correctly mapped
+  5. Check DateTime serialization format (ISO 8601)
+
+  Output:
+  - C# type inventory (class name, properties, nullable status)
+  - Recommended TypeScript interfaces
+  - Any type safety concerns
+  - Save as: C:\Code\PluginsAndSkillsLearning\docs\signalr-types.md":backend_types ->
+
+  # Backend Code Review Checkpoint
+  @backend-review:"Review backend SignalR implementation:
+  Code Review Checklist:
+  - [ ] Hub methods are async and properly typed
+  - [ ] Error handling for disconnections
+  - [ ] Logging for all hub events
+  - [ ] ChatService correctly uses IHubContext
+  - [ ] CORS policy includes SignalR transport methods
+  - [ ] Existing REST endpoints still work (backward compatibility)
+  - [ ] Thread-safe operations with ConcurrentBag
+
+  Request changes if needed.":backend_approved ->
+
+  # Backend Testing
+  csharp-expert:"Test backend SignalR implementation:
+  1. Build the project:
+     cd C:\Code\PluginsAndSkillsLearning\src\PluginsAndSkillsLearning.Api
+     dotnet build
+
+  2. If build succeeds:
+     - Start API: dotnet run --urls http://localhost:5000
+     - Verify Swagger still works: GET http://localhost:5000/swagger
+     - Test REST endpoints still respond
+     - Check hub is mapped: look for /chatHub in startup logs
+
+  3. If build fails:
+     - Capture error messages
+     - Identify missing dependencies
+     - Fix and retry (max 2 retries)
+
+  Output:
+  - Build status (success/failure)
+  - Test results (REST endpoints, Swagger)
+  - Console log excerpt showing SignalR hub registration":backend_tests ->
+
+  # Phase 3: Frontend Implementation
+  # ============================================================================
+
+  react-architect:"Implement SignalR frontend:
+  1. Add SignalR client package:
+     cd C:\Code\PluginsAndSkillsLearning\src\frontend
+     npm install @microsoft/signalr
+
+  2. Read C:\Code\PluginsAndSkillsLearning\docs\signalr-types.md for type contracts
+
+  3. Create C:\Code\PluginsAndSkillsLearning\src\frontend\src\services\signalr.ts:
+     - Import HubConnectionBuilder from @microsoft/signalr
+     - Export createChatConnection(onMessageReceived, onUserJoined, onUserLeft)
+     - Connection URL: http://localhost:5000/chatHub
+     - Auto-reconnect configuration
+     - Connection state management
+     - Type-safe wrapper methods
+
+  4. Create C:\Code\PluginsAndSkillsLearning\src\frontend\src\types\signalr.ts:
+     - Define SignalRMessage interface matching backend
+     - Define ConnectionState enum
+     - Export all SignalR-related types
+
+  5. Update C:\Code\PluginsAndSkillsLearning\src\frontend\src\components\ChatWindow.tsx:
+     - Remove setInterval polling logic (lines with useEffect + 2000ms)
+     - Import signalr connection service
+     - Add useState for connection status
+     - useEffect: connect on mount, disconnect on unmount
+     - Replace fetchApi('/messages') with SignalR ReceiveMessage handler
+     - Keep initial message load from REST API (backward compatibility)
+     - Add connection status indicator (Connected/Disconnected)
+
+  6. Update C:\Code\PluginsAndSkillsLearning\src\frontend\src\components\MessageInput.tsx:
+     - Add signalr connection prop
+     - Use connection.invoke('SendMessage', username, content) instead of POST
+     - Fallback to REST API if SignalR disconnected
+
+  Guidelines:
+  - Use React hooks properly (cleanup in useEffect)
+  - Handle connection errors gracefully
+  - Show connection status to user
+  - Type all SignalR callbacks
+  - Remove all polling-related code
+
+  Output: List of files created/modified":frontend_implementation ->
+
+  # Type Safety Validation (Frontend)
+  code-quality-guardian:"Validate TypeScript types for SignalR:
+  1. Read C:\Code\PluginsAndSkillsLearning\src\frontend\src\types\signalr.ts
+  2. Read C:\Code\PluginsAndSkillsLearning\src\frontend\src\types\chat.ts
+  3. Compare with C:\Code\PluginsAndSkillsLearning\docs\signalr-types.md
+  4. Verify all hub method signatures match backend
+  5. Check callback types are correct
+
+  Output:
+  - Type safety validation report
+  - Any mismatches between C# and TypeScript
+  - Recommendations for fixes":frontend_types ->
+
+  # Frontend Code Review Checkpoint
+  @frontend-review:"Review frontend SignalR implementation:
+  Code Review Checklist:
+  - [ ] No more setInterval polling code
+  - [ ] SignalR connection properly initialized and cleaned up
+  - [ ] Connection status displayed to user
+  - [ ] Error handling for disconnections
+  - [ ] Fallback to REST API if SignalR fails
+  - [ ] TypeScript types match backend contracts
+  - [ ] useEffect dependencies are correct
+  - [ ] Memory leaks prevented (cleanup functions)
+
+  Request changes if needed.":frontend_approved ->
+
+  # Phase 4: Quality Gates
+  # ============================================================================
+
+  # ESLint + TypeScript Build Check
+  code-quality-guardian:"Run frontend quality checks:
+  1. cd C:\Code\PluginsAndSkillsLearning\src\frontend
+
+  2. Run ESLint (strict mode, 0 warnings allowed):
+     npm run lint
+
+  3. TypeScript compilation check:
+     npx tsc --noEmit
+
+  4. Build production bundle:
+     npm run build
+
+  5. Capture all errors/warnings
+
+  If any step fails:
+  - List all errors with file:line
+  - Suggest fixes
+  - Mark as quality-gate-failed
+
+  Output:
+  - ESLint result (pass/fail + error count)
+  - TypeScript result (pass/fail + error count)
+  - Build result (pass/fail + bundle size)":quality_checks ->
+
+  # Conditional: Only proceed if quality checks pass
+  (if quality_checks contains "pass")~>
+
+  # Integration Testing
+  react-architect:"Run full integration test:
+  1. Ensure backend is running (port 5000)
+  2. cd C:\Code\PluginsAndSkillsLearning\src\frontend
+  3. npm run dev (port 5173)
+  4. Manual test checklist:
+     - Open http://localhost:5173 in browser
+     - Check DevTools console for SignalR connection logs
+     - Send a message, verify it appears instantly
+     - Open second browser tab, send message, verify both tabs update
+     - Check Network tab: no more 2-second polling requests
+     - Disconnect backend, verify frontend shows 'Disconnected'
+     - Reconnect backend, verify auto-reconnect works
+     - Check localStorage still persists username
+
+  5. Compare behavior:
+     - Before: 2-second polling delay
+     - After: Instant message delivery
+
+  Output:
+  - Integration test report (pass/fail for each item)
+  - Screenshots or console log excerpts
+  - Performance comparison (network requests before/after)":integration_tests ->
+
+  # Phase 5: Documentation & Migration Summary
+  # ============================================================================
+
+  aspnet-core-expert:"Generate migration summary:
+  1. Create C:\Code\PluginsAndSkillsLearning\docs\signalr-migration-complete.md:
+     - Summary of changes (files modified, lines changed)
+     - Before/after architecture diagrams
+     - Breaking changes (if any)
+     - Performance improvements (polling vs WebSocket)
+     - How to rollback (keep REST endpoints)
+
+  2. Update C:\Code\PluginsAndSkillsLearning\CLAUDE.md:
+     - Replace polling references with SignalR
+     - Update 'Communication' line to 'SignalR WebSocket-based'
+     - Update component descriptions (remove setInterval references)
+     - Add SignalR debugging instructions
+     - Update 'Common Commands' if needed
+
+  3. Create rollback script:
+     - Git branch name for rollback
+     - Steps to revert to polling
+     - REST API endpoints to re-enable
+
+  Output: Migration summary with all documentation files":migration_summary ->
+
+  # Final Review
+  code-review-master:"Final comprehensive review:
+  Review all deliverables:
+  1. Architecture documentation
+  2. Backend implementation (Hubs, Services, Program.cs)
+  3. Frontend implementation (SignalR service, components)
+  4. Type safety validation
+  5. Quality checks (ESLint, build)
+  6. Integration tests
+  7. Documentation updates
+
+  Verify:
+  - All checkpoints were approved
+  - Quality gates passed
+  - No regressions in existing functionality
+  - Documentation is complete
+  - Rollback plan exists
+
+  Output:
+  - Final approval status
+  - Any remaining concerns
+  - Recommended next steps (monitoring, performance testing)":final_review ->
+
+  # Success Summary
+  general-purpose:"Generate user-facing summary:
+  1. Read all outputs from previous steps
+  2. Create concise summary:
+     - What was changed (file count, line count)
+     - Key improvements (instant updates vs 2-second delay)
+     - How to test the new feature
+     - How to rollback if needed
+     - Next steps (consider adding authentication, persistence)
+
+  Format as markdown with:
+  - Executive summary (3 sentences)
+  - Files changed (table)
+  - Before/After comparison
+  - Testing instructions
+  - Rollback procedure
+
+  Keep it concise and user-friendly."
+visualization: |
+  ╔══════════════════════════════════════════════════════════╗
+  ║  SignalR Real-Time Migration                             ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║                                                          ║
+  ║  [Analyze Polling] ○                                     ║
+  ║         │                                                ║
+  ║  [Design SignalR] ○                                      ║
+  ║         │                                                ║
+  ║  [@architecture-review] ⊙                                ║
+  ║         │                                                ║
+  ║  [Backend Implementation] ○                              ║
+  ║         │                                                ║
+  ║  [Type Safety Check] ○                                   ║
+  ║         │                                                ║
+  ║  [@backend-review] ⊙                                     ║
+  ║         │                                                ║
+  ║  [Backend Tests] ○                                       ║
+  ║         │                                                ║
+  ║  [Frontend Implementation] ○                             ║
+  ║         │                                                ║
+  ║  [Type Safety Check] ○                                   ║
+  ║         │                                                ║
+  ║  [@frontend-review] ⊙                                    ║
+  ║         │                                                ║
+  ║  [Quality Gates: ESLint/Build] ○                         ║
+  ║         │                                                ║
+  ║  [Integration Tests] ○                                   ║
+  ║         │                                                ║
+  ║  [Documentation] ○                                       ║
+  ║         │                                                ║
+  ║  [Final Review] ○                                        ║
+  ║         │                                                ║
+  ║  [Success Summary] ○                                     ║
+  ║                                                          ║
+  ╠══════════════════════════════════════════════════════════╣
+  ║ Phases: 5  |  Checkpoints: 3  |  Quality Gates: 4       ║
+  ║ Result: Real-time updates with 0ms delay!                ║
+  ╚══════════════════════════════════════════════════════════╝
+---
+
+# SignalR Real-Time Migration Template
+
+Saved to your local project: `.claude/workflows/signalr-realtime-migration.flow`
+
+This workflow template is now available for execution from your project directory.

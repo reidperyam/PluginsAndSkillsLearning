@@ -1,0 +1,10 @@
+{
+  "orchestration-marketplace": {
+    "source": {
+      "source": "github",
+      "repo": "mbruhler/claude-orchestration"
+    },
+    "installLocation": "C:\\Users\\thefa\\.claude\\plugins\\marketplaces\\orchestration-marketplace",
+    "lastUpdated": "2025-11-21T06:19:34.592Z"
+  }
+}
